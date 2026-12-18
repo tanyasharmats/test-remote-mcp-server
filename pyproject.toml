@@ -1,0 +1,19 @@
+[project]
+name = "test-remote-server"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "tanya.sharma2", email = "tanya.sharma@synergy-ml.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastmcp>=4.2.10",
+]
+
+[project.scripts]
+test-remote-server = "test_remote_server:main"
+
+[build-system]
+requires = ["uv_build>=0.13.17,<0.14.0"]
+build-backend = "uv_build"
