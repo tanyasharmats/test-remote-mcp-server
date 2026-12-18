@@ -1,9 +1,12 @@
 from fastmcp import FastMCP
 import os
 import sqlite3
+import tempfile
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "expenses.db")
-CATEGORIES_PATH = os.path.join(os.path.dirname(__file__), "categories.json")
+# The code folder is read-only on FastMCP Cloud, so keep the database somewhere writable:
+# the DB_PATH environment variable if set, otherwise the system temp folder.
+DB_PATH = os.environ.get("DB_PATH", os.path.join(tempfile.gettempdir(), "expenses.db"))
+CATEGORIES_PATH = os.path.join(os.path.dirname(__file__), "categories.json")  # only read, so read-only is fine
 
 mcp = FastMCP("ExpenseTracker")
 
